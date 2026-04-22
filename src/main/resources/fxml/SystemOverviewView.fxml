@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ke.chuka.university.lostfound.controller.SystemOverviewController"
+            styleClass="root-pane">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Button text="← Back" onAction="#goBack" styleClass="secondary-button"/>
+                <Label text="System Overview" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔄 Refresh" onAction="#refreshData" styleClass="primary-button"/>
+            </HBox>
+            <Separator/>
+        </VBox>
+    </top>
+    
+    <!-- Content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox spacing="20" styleClass="overview-container">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <!-- Items Statistics -->
+                <VBox styleClass="stats-section">
+                    <Label text="📋 ITEMS" styleClass="section-title"/>
+                    <GridPane hgap="30" vgap="10" styleClass="stats-grid">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                        <Label text="Total Items:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="stat-label"/>
+                        <Label fx:id="totalItemsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="stat-value"/>
+                        
+                        <Label text="Lost Items:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="stat-label"/>
+                        <Label fx:id="lostItemsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="stat-value"/>
+                        
+                        <Label text="Found Items:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="stat-label"/>
+                        <Label fx:id="foundItemsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="stat-value"/>
+                        
+                        <Label text="Active:" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="stat-label"/>
+                        <Label fx:id="activeItemsLabel" text="0" GridPane.columnIndex="3" GridPane.rowIndex="0" styleClass="stat-value"/>
+                        
+                        <Label text="Matched:" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="stat-label"/>
+                        <Label fx:id="matchedItemsLabel" text="0" GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="stat-value"/>
+                        
+                        <Label text="Claimed:" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="stat-label"/>
+                        <Label fx:id="claimedItemsLabel" text="0" GridPane.columnIndex="3" GridPane.rowIndex="2" styleClass="stat-value"/>
+                    </GridPane>
+                </VBox>
+                
+                <!-- Matches Statistics -->
+                <VBox styleClass="stats-section">
+                    <Label text="🎯 MATCHES" styleClass="section-title"/>
+                    <GridPane hgap="30" vgap="10" styleClass="stats-grid">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                        <Label text="Total Matches:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="stat-label"/>
+                        <Label fx:id="totalMatchesLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="stat-value"/>
+                        
+                        <Label text="Pending:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="stat-label"/>
+                        <Label fx:id="pendingMatchesLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="stat-value"/>
+                        
+                        <Label text="Claimed:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="stat-label"/>
+                        <Label fx:id="claimedMatchesLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="stat-value"/>
+                        
+                        <Label text="Verified:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="stat-label"/>
+                        <Label fx:id="verifiedMatchesLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="stat-value"/>
+                    </GridPane>
+                </VBox>
+                
+                <!-- Verifications Statistics -->
+                <VBox styleClass="stats-section">
+                    <Label text="✅ VERIFICATIONS" styleClass="section-title"/>
+                    <GridPane hgap="30" vgap="10" styleClass="stats-grid">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                        <Label text="Total Verifications:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="stat-label"/>
+                        <Label fx:id="totalVerificationsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="stat-value"/>
+                        
+                        <Label text="Pending:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="stat-label"/>
+                        <Label fx:id="pendingVerificationsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="stat-value"/>
+                        
+                        <Label text="Approved:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="stat-label"/>
+                        <Label fx:id="approvedVerificationsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="stat-value"/>
+                        
+                        <Label text="Rejected:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="stat-label"/>
+                        <Label fx:id="rejectedVerificationsLabel" text="0" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="stat-value"/>
+                    </GridPane>
+                </VBox>
+                
+                <!-- Success Rate -->
+                <VBox styleClass="stats-section">
+                    <Label text="📊 SUCCESS RATE" styleClass="section-title"/>
+                    <HBox alignment="CENTER" spacing="10" styleClass="success-rate-box">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label fx:id="successRateLabel" text="0.0%" styleClass="success-rate-value"/>
+                        <Label text="of matches verified" styleClass="stat-label"/>
+                    </HBox>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

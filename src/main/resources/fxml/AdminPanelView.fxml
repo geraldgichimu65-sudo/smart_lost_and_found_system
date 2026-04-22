@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ke.chuka.university.lostfound.controller.AdminPanelController"
+            styleClass="root-pane">
+
+    <top>
+        <HBox styleClass="header-section" spacing="20" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="15" right="25" bottom="15" left="25"/>
+            </padding>
+            <Button text="← Back" onAction="#backToDashboard" styleClass="secondary-button"/>
+            <Text text="Administrator Panel" styleClass="page-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox spacing="25" styleClass="dashboard-content">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- Statistics -->
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox styleClass="stat-card" alignment="CENTER" spacing="10">
+                        <Text fx:id="totalItemsLabel" text="0" 
+                              style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: #0d5f6f;"/>
+                        <Text text="Total Items" styleClass="hint-label"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card" alignment="CENTER" spacing="10">
+                        <Text fx:id="totalUsersLabel" text="0" 
+                              style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: #059669;"/>
+                        <Text text="Total Users" styleClass="hint-label"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card" alignment="CENTER" spacing="10">
+                        <Text fx:id="pendingVerificationsLabel" text="0" 
+                              style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: #f59e0b;"/>
+                        <Text text="Pending Verifications" styleClass="hint-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Tabs -->
+                <VBox styleClass="card">
+                    <TabPane tabClosingPolicy="UNAVAILABLE">
+                        <!-- All Items Tab -->
+                        <Tab text="All Items">
+                            <VBox spacing="15">
+                                <padding>
+                                    <Insets top="20" right="20" bottom="20" left="20"/>
+                                </padding>
+                                
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <TextField fx:id="searchField" promptText="Search items..." 
+                                             styleClass="input-field" prefWidth="300"/>
+                                    <Button text="🔍 Search" onAction="#searchItems" styleClass="secondary-button"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="🔄 Refresh" onAction="#refreshItems" styleClass="secondary-button"/>
+                                </HBox>
+
+                                <TableView fx:id="itemsTable" prefHeight="400">
+                                    <columns>
+                                        <TableColumn fx:id="itemIdColumn" text="ID" prefWidth="60"/>
+                                        <TableColumn fx:id="itemTypeColumn" text="Type" prefWidth="80"/>
+                                        <TableColumn fx:id="itemCategoryColumn" text="Category" prefWidth="120"/>
+                                        <TableColumn fx:id="itemDescColumn" text="Description" prefWidth="200"/>
+                                        <TableColumn fx:id="itemLocationColumn" text="Location" prefWidth="150"/>
+                                        <TableColumn fx:id="itemSubmitterColumn" text="Submitted By" prefWidth="150"/>
+                                        <TableColumn fx:id="itemStatusColumn" text="Status" prefWidth="100"/>
+                                        <TableColumn fx:id="itemDateColumn" text="Date" prefWidth="150"/>
+                                    </columns>
+                                </TableView>
+
+                                <HBox spacing="10" alignment="CENTER_RIGHT">
+                                    <Button text="View Details" onAction="#viewItemDetails" styleClass="secondary-button"/>
+                                    <Button text="Archive Item" onAction="#archiveItem" styleClass="danger-button"/>
+                                </HBox>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Pending Verifications Tab -->
+                        <Tab text="Pending Verifications">
+                            <VBox spacing="15">
+                                <padding>
+                                    <Insets top="20" right="20" bottom="20" left="20"/>
+                                </padding>
+                                
+                                <Text text="Ownership Verification Requests" styleClass="card-header"/>
+                                <Separator/>
+                                
+                                <TableView fx:id="verificationsTable" prefHeight="400">
+                                    <columns>
+                                        <TableColumn fx:id="verificationIdColumn" text="ID" prefWidth="60"/>
+                                        <TableColumn fx:id="verificationClaimantColumn" text="Claimant" prefWidth="150"/>
+                                        <TableColumn fx:id="verificationItemColumn" text="Item" prefWidth="250"/>
+                                        <TableColumn fx:id="verificationSerialColumn" text="Serial Number" prefWidth="150"/>
+                                        <TableColumn fx:id="verificationDateColumn" text="Submitted" prefWidth="150"/>
+                                        <TableColumn fx:id="verificationStatusColumn" text="Status" prefWidth="120"/>
+                                    </columns>
+                                </TableView>
+                                
+                                <HBox spacing="10" alignment="CENTER_RIGHT">
+                                    <Button text="View Details" onAction="#viewVerificationDetails" styleClass="secondary-button"/>
+                                    <Button text="✓ Approve" onAction="#approveVerification" styleClass="success-button"/>
+                                    <Button text="✗ Reject" onAction="#rejectVerification" styleClass="danger-button"/>
+                                </HBox>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Users Tab -->
+                        <Tab text="Users">
+                            <VBox spacing="15">
+                                <padding>
+                                    <Insets top="20" right="20" bottom="20" left="20"/>
+                                </padding>
+
+                                <TableView fx:id="usersTable" prefHeight="400">
+                                    <columns>
+                                        <TableColumn fx:id="userIdColumn" text="ID" prefWidth="60"/>
+                                        <TableColumn fx:id="userNameColumn" text="Full Name" prefWidth="200"/>
+                                        <TableColumn fx:id="userEmailColumn" text="Email" prefWidth="250"/>
+                                        <TableColumn fx:id="userRoleColumn" text="Role" prefWidth="100"/>
+                                        <TableColumn fx:id="userStatusColumn" text="Status" prefWidth="100"/>
+                                        <TableColumn fx:id="userCreatedColumn" text="Registered" prefWidth="150"/>
+                                    </columns>
+                                </TableView>
+
+                                <HBox spacing="10" alignment="CENTER_RIGHT">
+                                    <Button text="View User Details" onAction="#viewUserDetails" styleClass="secondary-button"/>
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                    </TabPane>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

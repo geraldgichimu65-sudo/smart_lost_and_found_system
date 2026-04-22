@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ke.chuka.university.lostfound.controller.LoginController"
+           styleClass="root-pane"
+           prefWidth="500" prefHeight="600">
+
+    <VBox alignment="CENTER" spacing="20" styleClass="login-container">
+        <padding>
+            <Insets top="30" right="35" bottom="30" left="35"/>
+        </padding>
+
+        <!-- Header -->
+        <VBox alignment="CENTER" spacing="3">
+            <Text text="Chuka University" styleClass="app-title"/>
+            <Text text="Lost &amp; Found System" styleClass="app-subtitle"/>
+        </VBox>
+
+        <!-- Login Form (Visible by default) -->
+        <VBox fx:id="loginForm" spacing="12" alignment="CENTER">
+
+            <Text text="Sign in to your account" styleClass="login-title"/>
+
+            <VBox spacing="5">
+                <Label text="Email Address" styleClass="field-label"/>
+                <TextField fx:id="loginEmailField" promptText="Email Address"
+                         styleClass="input-field" prefWidth="350"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="loginPasswordField" promptText="Enter your password"
+                             styleClass="input-field" prefWidth="350"/>
+            </VBox>
+
+            <Label fx:id="loginErrorLabel" styleClass="error-label" visible="false"/>
+
+            <Button text="Sign In" onAction="#handleLogin" 
+                   styleClass="primary-button" prefWidth="350" prefHeight="38"/>
+
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="Don't have an account?" styleClass="hint-label"/>
+                <Hyperlink text="Register here" onAction="#switchToRegister" 
+                         styleClass="link"/>
+            </HBox>
+        </VBox>
+
+        <!-- Register Form (Hidden by default) -->
+        <VBox fx:id="registerForm" spacing="10" alignment="CENTER" visible="false" managed="false">
+
+            <Text text="Create a new account" styleClass="login-title"/>
+
+            <VBox spacing="5">
+                <Label text="Full Name" styleClass="field-label"/>
+                <TextField fx:id="registerNameField" promptText="Enter your full name"
+                         styleClass="input-field" prefWidth="350"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Email Address" styleClass="field-label"/>
+                <TextField fx:id="registerEmailField" 
+                         promptText="Enter your university email"
+                         styleClass="input-field" prefWidth="350"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Phone Number" styleClass="field-label"/>
+                <TextField fx:id="registerPhoneField" promptText="Enter your phone number"
+                         styleClass="input-field" prefWidth="350"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="registerPasswordField" 
+                             promptText="Create a password"
+                             styleClass="input-field" prefWidth="350"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Confirm Password" styleClass="field-label"/>
+                <PasswordField fx:id="registerConfirmPasswordField" 
+                             promptText="Confirm your password"
+                             styleClass="input-field" prefWidth="350"/>
+            </VBox>
+
+            <Label fx:id="registerErrorLabel" styleClass="error-label" visible="false"/>
+
+            <Button text="Create Account" onAction="#handleRegister" 
+                   styleClass="primary-button" prefWidth="350" prefHeight="38"/>
+
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="Already have an account?" styleClass="hint-label"/>
+                <Hyperlink text="Sign in here" onAction="#switchToLogin" 
+                         styleClass="link"/>
+            </HBox>
+        </VBox>
+
+        <!-- Footer -->
+        <VBox alignment="CENTER" spacing="2" VBox.vgrow="NEVER">
+            <padding>
+                <Insets top="10" bottom="0" left="0" right="0"/>
+            </padding>
+            <Label text="©2026 Team Phoenix" styleClass="footer-text"/>
+            <Label text="Computer Science Department" styleClass="footer-text"/>
+        </VBox>
+    </VBox>
+</StackPane>

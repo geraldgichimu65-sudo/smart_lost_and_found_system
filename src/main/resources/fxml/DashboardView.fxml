@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ke.chuka.university.lostfound.controller.DashboardController"
+            fx:id="dashboardPane"
+            styleClass="root-pane">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="header-section" spacing="20" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="15" right="25" bottom="15" left="25"/>
+            </padding>
+            
+            <Text text="Chuka University - Lost &amp; Found" styleClass="page-title"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Label fx:id="userNameLabel" text="Welcome, User" styleClass="navbar-user"/>
+            
+            <StackPane alignment="TOP_RIGHT">
+                <Button fx:id="notificationButton" text="🔔 Notifications" 
+                        onAction="#showNotifications" styleClass="secondary-button"/>
+                <Label fx:id="notificationBadge" text="" styleClass="notification-badge" 
+                       visible="false" managed="false" StackPane.alignment="TOP_RIGHT"/>
+            </StackPane>
+            
+            <Button text="Logout" onAction="#handleLogout" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+
+    <!-- Main Content Area -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" pannable="false">
+            <VBox spacing="25" styleClass="dashboard-content" cache="true" cacheHint="SPEED">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- Action Cards (Hidden for Admin) -->
+                <HBox fx:id="userActionCards" spacing="20" alignment="CENTER">
+                    <VBox styleClass="action-card" alignment="CENTER" spacing="15"
+                          onMouseClicked="#showReportLostForm">
+                        <Text text="📋" style="-fx-font-size: 48px;"/>
+                        <Text text="Report Lost Item" styleClass="card-header"/>
+                        <Text text="Submit a report for an item you've lost" 
+                              styleClass="hint-label" textAlignment="CENTER" wrappingWidth="200"/>
+                    </VBox>
+
+                    <VBox styleClass="action-card" alignment="CENTER" spacing="15"
+                          onMouseClicked="#showReportFoundForm">
+                        <Text text="🔍" style="-fx-font-size: 48px;"/>
+                        <Text text="Report Found Item" styleClass="card-header"/>
+                        <Text text="Submit a report for an item you've found" 
+                              styleClass="hint-label" textAlignment="CENTER" wrappingWidth="200"/>
+                    </VBox>
+
+                    <VBox styleClass="action-card" alignment="CENTER" spacing="15"
+                          onMouseClicked="#showMyReports">
+                        <Text text="📊" style="-fx-font-size: 48px;"/>
+                        <Text text="My Reports" styleClass="card-header"/>
+                        <Text text="View all your submitted reports" 
+                              styleClass="hint-label" textAlignment="CENTER" wrappingWidth="200"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Admin Quick Actions (Visible only for Admin) -->
+                <HBox fx:id="adminActionCards" spacing="20" alignment="CENTER" visible="false" managed="false">
+                    <VBox styleClass="action-card" alignment="CENTER" spacing="15"
+                          onMouseClicked="#showAdminPanel">
+                        <Text text="🔧" style="-fx-font-size: 48px;"/>
+                        <Text text="Administrator Panel" styleClass="card-header"/>
+                        <Text text="Manage all items and users" 
+                              styleClass="hint-label" textAlignment="CENTER" wrappingWidth="200"/>
+                    </VBox>
+
+                    <VBox styleClass="action-card" alignment="CENTER" spacing="15"
+                          onMouseClicked="#showSystemOverview">
+                        <Text text="📊" style="-fx-font-size: 48px;"/>
+                        <Text text="System Overview" styleClass="card-header"/>
+                        <Text text="View all system activity" 
+                              styleClass="hint-label" textAlignment="CENTER" wrappingWidth="200"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Statistics -->
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox styleClass="stat-card" alignment="CENTER" spacing="10">
+                        <Text fx:id="totalReportsLabel" text="0" 
+                              style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: #0d5f6f;"/>
+                        <Text text="Total Reports" styleClass="hint-label"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card" alignment="CENTER" spacing="10">
+                        <Text fx:id="activeMatchesLabel" text="0" 
+                              style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: #059669;"/>
+                        <Text text="Active Matches" styleClass="hint-label"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card" alignment="CENTER" spacing="10">
+                        <Text fx:id="pendingClaimsLabel" text="0" 
+                              style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: #f59e0b;"/>
+                        <Text text="Pending Claims" styleClass="hint-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Recent Activity -->
+                <VBox spacing="15" styleClass="card">
+                    <Text text="Recent Activity" styleClass="card-header"/>
+                    <Separator/>
+                    <TableView fx:id="recentActivityTable" prefHeight="300">
+                        <columns>
+                            <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
+                            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="120"/>
+                            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="250"/>
+                            <TableColumn fx:id="locationColumn" text="Location" prefWidth="150"/>
+                            <TableColumn fx:id="dateColumn" text="Date" prefWidth="150"/>
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ke.chuka.university.lostfound.controller.ReportItemController"
+            styleClass="root-pane">
+
+    <top>
+        <HBox styleClass="header-section" spacing="20" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="15" right="25" bottom="15" left="25"/>
+            </padding>
+            <Button text="← Back" onAction="#backToDashboard" styleClass="secondary-button"/>
+            <Text fx:id="formTitleLabel" text="Report Lost Item" styleClass="page-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox alignment="CENTER">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+                
+                <VBox spacing="20" styleClass="form-container" maxWidth="800">
+
+                    <!-- Public Attributes Section -->
+                    <VBox spacing="15">
+                        <Text text="Item Details (Public)" styleClass="section-label"/>
+                        <Separator/>
+
+                        <HBox spacing="20">
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Category *" styleClass="field-label"/>
+                                <ComboBox fx:id="categoryComboBox" promptText="Select category" 
+                                        styleClass="combo-box" maxWidth="Infinity"/>
+                            </VBox>
+
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Primary Color" styleClass="field-label"/>
+                                <ComboBox fx:id="colorComboBox" promptText="Select color" 
+                                        styleClass="combo-box" maxWidth="Infinity"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="8">
+                            <Label text="Brand / Model" styleClass="field-label"/>
+                            <TextField fx:id="brandModelField" promptText="e.g., iPhone 13, Samsung Galaxy" 
+                                     styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label text="Location *" styleClass="field-label"/>
+                            <ComboBox fx:id="locationComboBox" promptText="Select location" 
+                                    styleClass="combo-box" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <HBox spacing="20">
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Date *" styleClass="field-label"/>
+                                <DatePicker fx:id="datePicker" promptText="Select date" 
+                                          styleClass="date-picker" maxWidth="Infinity"/>
+                            </VBox>
+
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="Time" styleClass="field-label"/>
+                                <TextField fx:id="timeField" promptText="HH:MM (e.g., 14:30)" 
+                                         styleClass="input-field"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="8">
+                            <Label text="Description" styleClass="field-label"/>
+                            <TextArea fx:id="descriptionArea" promptText="Provide additional details..." 
+                                    styleClass="text-area" prefRowCount="4"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Image Upload Section -->
+                    <VBox spacing="15">
+                        <Text text="Images (Optional)" styleClass="section-label"/>
+                        <Separator/>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button text="📷 Add Photos (Max 3)" onAction="#addPhotos" 
+                                  styleClass="secondary-button"/>
+                            <Label fx:id="imageCountLabel" text="0 images selected" 
+                                 styleClass="hint-label"/>
+                        </HBox>
+                        
+                        <HBox fx:id="imagePreviewBox" spacing="10" alignment="CENTER_LEFT"/>
+                    </VBox>
+
+                    <!-- Private Verification Section -->
+                    <VBox spacing="15" styleClass="form-section">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Text text="🔒" style="-fx-font-size: 20px;"/>
+                            <Text text="Private Verification Details" styleClass="form-section-title"/>
+                        </HBox>
+                        <Text text="These details are kept private and used only for ownership verification" 
+                              styleClass="form-section-text" wrappingWidth="700"/>
+                        <Separator/>
+
+                        <VBox spacing="8">
+                            <Label text="Serial Number / ID" styleClass="field-label"/>
+                            <TextField fx:id="serialNumberField" 
+                                     promptText="Enter serial number, IMEI, or unique identifier" 
+                                     styleClass="input-field"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label text="Unique Markings / Features" styleClass="field-label"/>
+                            <TextArea fx:id="uniqueMarkingsArea" 
+                                    promptText="Describe unique features, scratches, stickers, etc." 
+                                    styleClass="text-area" prefRowCount="3"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Error/Success Message -->
+                    <Label fx:id="messageLabel" styleClass="error-label" visible="false" wrapText="true"/>
+
+                    <!-- Action Buttons -->
+                    <HBox spacing="15" alignment="CENTER">
+                        <Button text="Cancel" onAction="#backToDashboard" 
+                              styleClass="cancel-button" prefWidth="150"/>
+                        <Button text="Submit Report" onAction="#submitReport" 
+                              styleClass="primary-button" prefWidth="150"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
